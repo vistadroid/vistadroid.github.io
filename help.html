@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help and How-to - VistaDroid</title>
+<meta name="description" content="How to install VistaDroid, and what to do when something goes wrong.">
+<meta property="og:title" content="Help and How-to - VistaDroid">
+<meta property="og:description" content="How to install VistaDroid, and what to do when something goes wrong.">
+<meta property="og:image" content="https://coneguyx111-cpu.github.io/PROJECT-VISTADROID/img/h_vista.png">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="all">
+<div id="top">
+<a id="logo" href="index.html"><img src="img/logo.png" alt="VistaDroid"></a>
+<div id="links"><a href="help.html#about">A fan project, not Microsoft</a><a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID">GitHub</a> &nbsp;|<a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID/issues">Report a problem</a></div>
+<form id="find" role="search"><input name="q" aria-label="Search this site" autocomplete="off"><button>Go</button><div id="found" hidden></div></form>
+</div>
+<div id="page">
+<nav id="nav"><a href="index.html">VistaDroid Home</a><a href="downloads.html">Downloads</a><a href="phones.html">Will it work?</a><a href="screenshots.html">Screenshots</a><a href="help.html" class=on>Help and How-to</a></nav>
+<div id="sub"><a href="#rom">S7 edge</a><a href="#gsi">GSI</a><a href="#app">App</a><a href="#wrong">Problems</a><a href="#back">Going back</a></div>
+<h1 id="title">Help and How-to</h1><div class="text"><div class="left"><h2>Download Now</h2>
+<div class="pic"><a href="downloads.html"><img src="img/orb.png" alt=""></a><a href="downloads.html">Put VistaDroid 1.0 on your phone</a></div>
+<h2>Highlights</h2>
+<div class="pic"><a href="phones.html"><img src="img/i_programs.png" alt=""></a><a href="phones.html">Find out which version fits your phone</a></div>
+<div class="lines"><a href="screenshots.html">See Flip 3D, the Sidebar and Media Center on a phone</a><a href="docs/README-Android-9-and-up.txt">Get the guide for phones with Android 9 to 13 (TXT)</a><a href="docs/GSI-README.txt">Get the guide for trying the GSI on an S7 (TXT)</a></div>
+<h2>Featured Downloads</h2>
+<ul class="dots"><li><a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID/releases/download/VistaDroid-Releases/VistaDroid-1.0-S7edge-ROM.zip" data-get="rom">ROM for the Galaxy S7 edge</a></li><li><a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID/releases/download/VistaDroid-Releases/VistaDroid-1.0-GSI-arm64-ab.img.gz" data-get="gsi">GSI for other phones</a></li><li><a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID/releases/download/VistaDroid-Releases/VistaDroid-1.0.apk" data-get="app">VistaDroid app (APK)</a></li><li><a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID/releases/download/VistaDroid-Releases/VistaDroid-source.zip" data-get="source">Source code</a></li><li><a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID/releases">All versions</a></li></ul></div><main><h2 id="rom">Install it on the Galaxy S7 edge</h2>
+<div class="warn">Back up your phone first, in TWRP and on a PC. You do this at your own risk.</div>
+<p>You need an Exynos S7 edge (like SM-G935F or G935FD) with TWRP on it. TWRP 3.7.0 is the one VistaDroid is tested with.</p>
+<ol><li>Download the <a href="downloads.html#rom">ROM</a> and copy the zip to the phone or an SD card. Don't unpack it.</li><li>Start TWRP, tap <b>Install</b>, choose the zip and swipe. Windows Setup opens.</li><li>Tap <b>Install now</b>.</li><li>Choose <b>Upgrade</b> if VistaDroid is already on the phone. Otherwise choose <b>Custom (clean install)</b>: it erases your programs, settings, accounts and messages, but keeps your photos, music and other files.</li><li>The phone restarts by itself. The first start takes about 5 to 10 minutes, and then Windows sets itself up.</li></ol>
+<h2 id="gsi">Install the GSI on another phone</h2>
+<div class="warn">This GSI has never run on a real phone, so you would be the first. Only use a phone that you know how to bring back to its original firmware. Way 2 erases everything on it.</div>
+<p><a href="phones.html">Check your phone</a> first, and read <a href="docs/README-Android-9-and-up.txt">the full guide</a>. This is the short version.</p>
+<h3>Way 1: try it and keep your Android</h3>
+<p>For phones that came with Android 10 or newer, but not all of them can. The bootloader has to be unlocked, and unlocking erases the phone.</p>
+<ol><li>Install <a href="https://github.com/VegaBobo/DSU-Sideloader">DSU Sideloader</a>.</li><li>Choose the <code>.img.gz</code> as it is and give it 16 GB or more.</li><li>Restart into it from the notification. Restarting once more brings your own Android back.</li></ol>
+<h3>Way 2: install it</h3>
+<p>Unpack the <code>.gz</code> with 7-Zip. You also need Google's platform-tools and the <code>vbmeta.img</code> from your phone's own firmware. For phones that came with Android 10 or newer:</p>
+<pre>adb reboot bootloader
+fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
+fastboot reboot fastboot
+fastboot flash system VistaDroid-1.0-GSI-arm64-ab.img
+fastboot -w
+fastboot reboot</pre>
+<p>Phones that came with Android 9, and all Samsung phones, need other steps. They are in <a href="docs/README-Android-9-and-up.txt">the full guide</a>, along with what to do when there's not enough space.</p>
+<p>USB debugging is on from the start and trusts every PC, so that you can get the log when something goes wrong. Don't plug the phone into a PC you don't trust, and don't make it your main phone.</p>
+<h2 id="app">Install just the app</h2>
+<ol><li>Download the <a href="downloads.html#app">APK</a> and open it on the phone. Android asks if your browser may install programs. Allow it.</li><li>Open VistaDroid and follow what it asks.</li><li>If you have Magisk, allow VistaDroid in it.</li></ol>
+<p>The app doesn't replace your Android, so the start-up screen, sounds and some other parts stay as they are.</p>
+<h2 id="magisk">Do I need Magisk?</h2>
+<ul><li><b>S7 edge ROM:</b> it's already in there.</li><li><b>GSI:</b> no. It has its own root helper.</li><li><b>Just the app:</b> not to start it, but you should have it. Without it, Android doesn't let VistaDroid show pictures of other windows, change the lock screen or control the notification light.</li></ul>
+<h2 id="google">What about Google and the Play Store?</h2>
+<p>There are no Google programs in the ROM or the GSI. VistaDroid's own Marketplace has free programs. Bank programs will most likely refuse to run, because the phone is unlocked and rooted.</p>
+<h2 id="wrong">Something is wrong</h2>
+<ul><li><b>The green bar doesn't stop.</b> The first start can take 10 minutes. After 20 minutes it isn't going to work.</li><li><b>The GSI doesn't work right.</b> About three minutes after it started, there's a log in <code>VistaDroid\startup-log.txt</code> on the phone. If it never gets that far, use <code>adb root</code> and <code>adb pull /data/local/vistadroid</code>.</li><li><b>A program crashed.</b> Control Panel has Problem Reports, where you can copy what happened.</li></ul>
+<p>Then <a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID/issues">report it on GitHub</a> with the name of your phone. Look through the log before you post it, because it names the programs you have. Nothing is ever sent by itself.</p>
+<h2 id="back">Going back</h2>
+<ul><li><b>From the ROM:</b> restore your TWRP backup, or install another ROM in TWRP and do a factory reset.</li><li><b>From the GSI:</b> install your phone's original firmware with its maker's tool, and erase the phone once more. Don't lock the bootloader before the original Android has started again.</li><li><b>From the app:</b> choose another home app in Android's settings, then uninstall VistaDroid.</li></ul>
+<h2 id="about">About and credits</h2>
+<p>VistaDroid is a fan project by coneguyx. It isn't made, sold or supported by Microsoft. Windows Vista, its pictures, sounds and names are the property of Microsoft Corporation, and all credit for them goes to Microsoft. This page is made after Microsoft's own Windows Vista page from 2008.</p>
+<p>Thank you: LineageOS, AndyYan, phhusson and everyone behind Treble, Kethen, topjohnwu for Magisk, and the TWRP team.</p></main></div>
+</div>
+</div>
+<footer id="foot"><div class="wide">
+<h4>VistaDroid Resources</h4>
+<div class="res">
+<div><h4>VistaDroid</h4><a href="index.html">Home</a><a href="screenshots.html">Screenshots</a><a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID/releases">All versions</a><h4>Your phone</h4><a href="phones.html">Will it work?</a><a href="phones.html#phones">Featured phones</a><a href="phones.html#never">Phones that can't</a></div>
+<div><h4>Downloads</h4><a href="downloads.html#rom">S7 edge ROM</a><a href="downloads.html#gsi">GSI</a><a href="downloads.html#app">App (APK)</a><a href="downloads.html#source">Source code</a></div>
+<div><h4>Help and How-to</h4><a href="help.html#rom">Install on the S7 edge</a><a href="help.html#gsi">Install the GSI</a><a href="help.html#app">Install the app</a><a href="help.html#magisk">Do I need Magisk?</a><a href="help.html#wrong">Something is wrong</a><a href="help.html#back">Going back</a></div>
+<div><h4>Made possible by</h4><a href="https://lineageos.org/">LineageOS</a><a href="https://sourceforge.net/projects/andyyan-gsi/">AndyYan's GSIs</a><a href="https://github.com/phhusson/treble_experimentations">phhusson and Treble</a><a href="https://github.com/topjohnwu/Magisk">Magisk</a><a href="https://twrp.me/">TWRP</a></div>
+<div><h4>Project</h4><a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID">GitHub</a><a href="https://github.com/coneguyx111-cpu/PROJECT-VISTADROID/issues">Report a problem</a><a href="help.html#about">About and credits</a></div>
+</div>
+<div class="end"><a href="index.html"><img src="img/logo.png" alt="VistaDroid"></a>
+<p>VistaDroid is a fan project by coneguyx. It isn't made, sold or supported by Microsoft. Windows Vista, its pictures, sounds and names are the property of Microsoft Corporation. All credit for them goes to Microsoft.</p></div>
+</div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>
